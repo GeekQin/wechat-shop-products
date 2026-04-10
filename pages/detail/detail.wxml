@@ -1,0 +1,21 @@
+<view class="page" wx:if="{{product}}">
+  <image src="{{product.img}}" mode="widthFix" class="detail-img"/>
+  <view class="detail-body">
+    <view class="price-row">
+      <text class="price">¥{{product.price}}</text>
+      <text class="price-orig">¥{{product.origPrice}}</text>
+      <text class="discount">{{product.price/product.origPrice*10}}折</text>
+    </view>
+    <text class="product-name">{{product.name}}</text>
+    <text class="product-desc">{{product.desc}}</text>
+    <view class="tags-row">
+      <text class="prod-tag" wx:for="{{product.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+    <text class="section-title">📖 商品详情</text>
+    <text class="detail-content">{{product.content}}</text>
+  </view>
+  <view class="bottom-bar">
+    <view class="cart-btn" bindtap="addCart">🛒 加购物车</view>
+    <button class="buy-btn" bindtap="goBuy">立即购买</button>
+  </view>
+</view>

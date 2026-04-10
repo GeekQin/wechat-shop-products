@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/detail/detail",
+    "pages/cart/cart",
+    "pages/order/order"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#e64340",
+    "navigationBarTitleText": "精选好物",
+    "navigationBarTextStyle": "white"
+  },
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,4 @@
+{
+  "desc": "关于本文件的更多信息，请参考文档《小程序 sitemap 配置指南》",
+  "rules": [{ "action": "allow", "page": "*" }]
+}

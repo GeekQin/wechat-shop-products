@@ -1,0 +1,52 @@
+<view class="page">
+  <!-- 收货地址 -->
+  <view class="addr-card">
+    <text class="addr-icon">📍</text>
+    <view class="addr-info">
+      <text class="addr-name">{{address.name}} {{address.tel}}</text>
+      <text class="addr-detail">{{address.addr}}</text>
+    </view>
+  </view>
+
+  <!-- 商品清单 -->
+  <view class="order-list">
+    <text class="section-title">📦 商品清单</text>
+    <view class="order-item" wx:for="{{cart}}" wx:key="id">
+      <image src="{{item.img}}" mode="aspectFill" class="order-img"/>
+      <view class="order-info">
+        <text class="order-name">{{item.name}}</text>
+        <text class="order-num">× {{item.num}}</text>
+      </view>
+      <text class="order-price">¥{{(item.price * item.num).toFixed(2)}}</text>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="remark-section">
+    <text class="remark-label">备注（选填）</text>
+    <input class="remark-input" placeholder="如：邮箱/联系方式，方便我们发送商品" bindinput="onRemark"/>
+  </view>
+
+  <!-- 金额 -->
+  <view class="amount-section">
+    <view class="amount-row">
+      <text>商品金额</text><text>¥{{total}}</text>
+    </view>
+    <view class="amount-row">
+      <text>运费</text><text class="free-ship">免运费</text>
+    </view>
+    <view class="amount-row total-row">
+      <text>合计</text>
+      <text class="total-price">¥{{total}}</text>
+    </view>
+  </view>
+
+  <!-- 提交 -->
+  <view class="bottom-bar">
+    <view class="total-info">
+      <text class="label">实付：</text>
+      <text class="big-price">¥{{total}}</text>
+    </view>
+    <button class="submit-btn" bindtap="submitOrder">提交订单</button>
+  </view>
+</view>

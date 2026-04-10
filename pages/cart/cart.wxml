@@ -1,0 +1,35 @@
+<view class="page">
+  <view class="cart-empty" wx:if="{{cart.length===0}}">
+    <text class="empty-icon">🛒</text>
+    <text class="empty-text">购物车是空的</text>
+    <text class="empty-sub">去首页挑选好物吧</text>
+  </view>
+  <block wx:else>
+    <view class="cart-list">
+      <view class="cart-item" wx:for="{{cart}}" wx:key="id">
+        <view class="item-select {{item.selected?'selected':''}}" bindtap="toggleSelect" data-idx="{{index}}">✓</view>
+        <image src="{{item.img}}" mode="aspectFill" class="item-img"/>
+        <view class="item-info">
+          <text class="item-name">{{item.name}}</text>
+          <view class="item-price-row">
+            <text class="price">¥{{item.price}}</text>
+          </view>
+          <view class="item-num-row">
+            <text class="num-btn" bindtap="changeNum" data-idx="{{index}}" data-delta="-1">-</text>
+            <text class="num-val">{{item.num}}</text>
+            <text class="num-btn" bindtap="changeNum" data-idx="{{index}}" data-delta="1">+</text>
+            <text class="remove-btn" bindtap="removeItem" data-idx="{{index}}">删除</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="bottom-bar">
+      <view class="all-select" bindtap="toggleAll">全选</view>
+      <view class="total-info">
+        <text class="total-label">合计：</text>
+        <text class="total-price">¥{{total}}</text>
+      </view>
+      <button class="checkout-btn" bindtap="goOrder">结算</button>
+    </view>
+  </block>
+</view>

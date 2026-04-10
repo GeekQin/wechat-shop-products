@@ -1,0 +1,24 @@
+.page { background: #f5f5f5; min-height: 100vh; padding-bottom: 140rpx; }
+.cart-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 200rpx; }
+.empty-icon { font-size: 120rpx; }
+.empty-text { font-size: 32rpx; color: #333; font-weight: bold; margin: 24rpx 0 8rpx; }
+.empty-sub { font-size: 26rpx; color: #999; }
+.cart-list { padding: 24rpx; }
+.cart-item { display: flex; align-items: center; background: #fff; border-radius: 16rpx; padding: 24rpx; margin-bottom: 16rpx; gap: 16rpx; box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.06); }
+.item-select { width: 48rpx; height: 48rpx; border-radius: 50%; border: 3rpx solid #ddd; display: flex; align-items: center; justify-content: center; font-size: 28rpx; color: transparent; }
+.item-select.selected { background: #e64340; border-color: #e64340; color: #fff; }
+.item-img { width: 140rpx; height: 140rpx; border-radius: 12rpx; flex-shrink: 0; }
+.item-info { flex: 1; }
+.item-name { font-size: 28rpx; font-weight: bold; color: #333; display: block; margin-bottom: 8rpx; }
+.item-price-row { margin-bottom: 8rpx; }
+.price { color: #e64340; font-weight: bold; }
+.item-num-row { display: flex; align-items: center; gap: 16rpx; }
+.num-btn { width: 48rpx; height: 48rpx; background: #f5f5f5; border-radius: 8rpx; text-align: center; line-height: 48rpx; font-size: 28rpx; color: #333; }
+.num-val { font-size: 28rpx; min-width: 40rpx; text-align: center; }
+.remove-btn { font-size: 24rpx; color: #e64340; margin-left: auto; }
+.bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; align-items: center; padding: 20rpx 32rpx; padding-bottom: calc(20rpx + env(safe-area-inset-bottom)); box-shadow: 0 -4rpx 16rpx rgba(0,0,0,0.08); gap: 24rpx; }
+.all-select { font-size: 26rpx; color: #666; }
+.total-info { flex: 1; display: flex; align-items: baseline; gap: 8rpx; justify-content: flex-end; }
+.total-label { font-size: 26rpx; color: #666; }
+.total-price { font-size: 36rpx; color: #e64340; font-weight: bold; }
+.checkout-btn { background: linear-gradient(135deg, #e64340, #c42d2a); color: #fff; border: none; border-radius: 48rpx; font-size: 30rpx; font-weight: bold; padding: 0 48rpx; height: 88rpx; line-height: 88rpx; }

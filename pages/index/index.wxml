@@ -1,0 +1,47 @@
+<view class="container">
+  <!-- 顶部搜索 -->
+  <view class="search-bar">
+    <input class="search-input" placeholder="🔍 搜索精选好物..." bindinput="onSearch"/>
+  </view>
+
+  <!-- 分类导航 -->
+  <scroll-view class="cat-nav" scroll-x="{{true}}">
+    <view class="cat-item {{curCat==='all'?'active':''}}" bindtap="switchCat" data-cat="all">全部</view>
+    <view class="cat-item {{curCat==='tools'?'active':''}}" bindtap="switchCat" data-cat="tools">🛠️ 效率工具</view>
+    <view class="cat-item {{curCat==='course'?'active':''}}" bindtap="switchCat" data-cat="course">📚 教程资料</view>
+    <view class="cat-item {{curCat==='template'?'active':''}}" bindtap="switchCat" data-cat="template">📄 模板素材</view>
+    <view class="cat-item {{curCat==='ai'?'active':''}}" bindtap="switchCat" data-cat="ai">🤖 AI工具</view>
+    <view class="cat-item {{curCat==='other'?'active':''}}" bindtap="switchCat" data-cat="other">📦 虚拟商品</view>
+  </scroll-view>
+
+  <!-- 商品列表 -->
+  <view class="product-grid">
+    <view class="product-card" wx:for="{{filteredList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <view class="product-img-wrap">
+        <image src="{{item.img}}" mode="aspectFill" class="product-img"/>
+        <view class="product-tag {{item.tag==='新品'?'tag-new':'tag-sale'}}">{{item.tag}}</view>
+      </view>
+      <view class="product-info">
+        <text class="product-name">{{item.name}}</text>
+        <text class="product-desc">{{item.desc}}</text>
+        <view class="product-price-row">
+          <text class="price">¥{{item.price}}</text>
+          <text class="price-orig">¥{{item.origPrice}}</text>
+          <text class="sales-count">已售{{item.sold}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 购物车浮窗 -->
+  <view class="cart-float" bindtap="goCart">
+    <text class="cart-icon">🛒</text>
+    <view class="cart-badge" wx:if="{{cartCount>0}}">{{cartCount}}</view>
+    <view class="cart-info">
+      <text class="cart-total">¥{{cartTotal}}</text>
+      <text class="cart-label">去结算</text>
+    </view>
+  </view>
+
+  <!-- <ad unit-id="{{adUnitId}}" ad-type="banner" style="margin: 16rpx 0;"></ad> -->
+</view>
