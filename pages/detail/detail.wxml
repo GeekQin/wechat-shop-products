@@ -1,21 +1,46 @@
 <view class="page" wx:if="{{product}}">
+  <!-- 图片 -->
   <image src="{{product.img}}" mode="widthFix" class="detail-img"/>
-  <view class="detail-body">
-    <view class="price-row">
-      <text class="price">¥{{product.price}}</text>
-      <text class="price-orig">¥{{product.origPrice}}</text>
-      <text class="discount">{{product.price/product.origPrice*10}}折</text>
+
+  <!-- 价格卡片 -->
+  <view class="price-card">
+    <view class="price-left">
+      <text class="currency">¥</text>
+      <text class="price">{{product.price}}</text>
+      <view class="orig-price-wrap">
+        <text class="orig-price">¥{{product.origPrice}}</text>
+        <text class="discount-tag">{{Math.round(product.price/product.origPrice*10)}}折</text>
+      </view>
     </view>
+    <view class="sold-info">
+      <text class="sold-num">{{product.sold}}</text>
+      <text class="sold-label">人已购买</text>
+    </view>
+  </view>
+
+  <!-- 商品信息 -->
+  <view class="info-card">
     <text class="product-name">{{product.name}}</text>
     <text class="product-desc">{{product.desc}}</text>
     <view class="tags-row">
-      <text class="prod-tag" wx:for="{{product.tags}}" wx:key="*this">{{item}}</text>
+      <text class="prod-tag" wx:for="{{product.tags}}" wx:key="*this">✓ {{item}}</text>
     </view>
-    <text class="section-title">📖 商品详情</text>
+  </view>
+
+  <!-- 商品详情 -->
+  <view class="detail-card">
+    <view class="detail-header">
+      <text class="detail-title">📖 商品详情</text>
+    </view>
     <text class="detail-content">{{product.content}}</text>
   </view>
+
+  <!-- 底部购买栏 -->
   <view class="bottom-bar">
-    <view class="cart-btn" bindtap="addCart">🛒 加购物车</view>
+    <view class="cart-btn" bindtap="addCart">
+      <text class="btn-icon">🛒</text>
+      <text>加购物车</text>
+    </view>
     <button class="buy-btn" bindtap="goBuy">立即购买</button>
   </view>
 </view>

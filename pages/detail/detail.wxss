@@ -1,16 +1,81 @@
-.page { background: #f5f5f5; min-height: 100vh; padding-bottom: 120rpx; }
-.detail-img { width: 100%; display: block; }
-.detail-body { padding: 24rpx; background: #fff; margin-bottom: 16rpx; }
-.price-row { display: flex; align-items: baseline; gap: 12rpx; margin-bottom: 16rpx; }
-.price { font-size: 48rpx; color: #e64340; font-weight: bold; }
-.price-orig { font-size: 28rpx; color: #bbb; text-decoration: line-through; }
-.discount { background: #fff5f5; color: #e64340; padding: 4rpx 12rpx; border-radius: 8rpx; font-size: 22rpx; }
-.product-name { font-size: 32rpx; font-weight: bold; color: #333; display: block; margin-bottom: 12rpx; }
-.product-desc { font-size: 26rpx; color: #666; display: block; margin-bottom: 16rpx; }
-.tags-row { display: flex; gap: 12rpx; flex-wrap: wrap; margin-bottom: 24rpx; }
-.prod-tag { background: #f0f0f0; color: #666; padding: 6rpx 16rpx; border-radius: 20rpx; font-size: 22rpx; }
-.section-title { font-size: 30rpx; font-weight: bold; color: #333; display: block; margin-bottom: 12rpx; }
-.detail-content { font-size: 26rpx; color: #666; line-height: 1.8; display: block; white-space: pre-wrap; }
-.bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; padding: 16rpx 32rpx; padding-bottom: calc(16rpx + env(safe-area-inset-bottom)); box-shadow: 0 -4rpx 16rpx rgba(0,0,0,0.08); gap: 24rpx; }
-.cart-btn { flex: 1; background: #fff; color: #e64340; border: 2rpx solid #e64340; border-radius: 48rpx; font-size: 30rpx; font-weight: bold; height: 96rpx; line-height: 96rpx; text-align: center; }
-.buy-btn { flex: 1; background: linear-gradient(135deg, #e64340, #c42d2a); color: #fff; border: none; border-radius: 48rpx; font-size: 30rpx; font-weight: bold; height: 96rpx; line-height: 96rpx; }
+.page { background: #f0f2f5; min-height: 100vh; padding-bottom: 140rpx; }
+
+.detail-img { width: 100%; display: block; background: #fff; }
+
+/* 价格卡片 */
+.price-card {
+  background: linear-gradient(135deg, #e64340, #c42d2a);
+  padding: 32rpx 36rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.price-left { display: flex; align-items: baseline; gap: 4rpx; }
+.currency { font-size: 36rpx; color: #fff; font-weight: bold; margin-top: 12rpx; }
+.price { font-size: 64rpx; color: #fff; font-weight: 800; }
+.orig-price-wrap { display: flex; align-items: center; gap: 12rpx; margin-left: 12rpx; }
+.orig-price { font-size: 26rpx; color: rgba(255,255,255,0.6); text-decoration: line-through; }
+.discount-tag { background: rgba(255,255,255,0.25); color: #fff; padding: 4rpx 12rpx; border-radius: 8rpx; font-size: 22rpx; }
+.sold-info { text-align: right; }
+.sold-num { display: block; font-size: 36rpx; color: #fff; font-weight: bold; }
+.sold-label { display: block; font-size: 22rpx; color: rgba(255,255,255,0.7); }
+
+/* 信息卡片 */
+.info-card {
+  background: #fff;
+  padding: 32rpx 36rpx;
+  margin: 20rpx 0;
+}
+.product-name { font-size: 34rpx; font-weight: bold; color: #1a1a1a; display: block; margin-bottom: 12rpx; line-height: 1.4; }
+.product-desc { font-size: 26rpx; color: #666; display: block; margin-bottom: 20rpx; line-height: 1.6; }
+.tags-row { display: flex; gap: 12rpx; flex-wrap: wrap; }
+.prod-tag { background: #fff5f5; color: #e64340; padding: 8rpx 16rpx; border-radius: 20rpx; font-size: 22rpx; border: 1rpx solid #ffccc7; }
+
+/* 详情卡片 */
+.detail-card { background: #fff; margin: 0 0 20rpx; padding: 32rpx 36rpx; }
+.detail-header { margin-bottom: 24rpx; }
+.detail-title { font-size: 30rpx; font-weight: bold; color: #333; }
+.detail-content { font-size: 28rpx; color: #444; line-height: 2; white-space: pre-wrap; display: block; }
+
+/* 底部栏 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  display: flex;
+  padding: 16rpx 32rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.08);
+  gap: 20rpx;
+  z-index: 100;
+}
+.cart-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+  width: 160rpx;
+  height: 96rpx;
+  background: #fff;
+  color: #e64340;
+  border: 2rpx solid #e64340;
+  border-radius: 48rpx;
+  font-size: 26rpx;
+  font-weight: bold;
+}
+.btn-icon { font-size: 32rpx; }
+.buy-btn {
+  flex: 1;
+  background: linear-gradient(135deg, #e64340, #c42d2a);
+  color: #fff;
+  border: none;
+  border-radius: 48rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  height: 96rpx;
+  line-height: 96rpx;
+  box-shadow: 0 4rpx 16rpx rgba(230,67,64,0.3);
+}
